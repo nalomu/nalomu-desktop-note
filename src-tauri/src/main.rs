@@ -235,7 +235,7 @@ fn main() {
             let quit = MenuItem::with_id(app, "quit", "退出", true, None::<&str>)?;
             let menu = Menu::with_items(app, &[&show_item, &settings, &quit])?;
             tauri::tray::TrayIconBuilder::new()
-                .icon({
+                .icon_templated({
                     #[cfg(target_os = "macos")]
                     {
                         let rgba =
@@ -252,7 +252,6 @@ fn main() {
                         app.default_window_icon().expect("bundled icon").clone()
                     }
                 })
-                .icon_as_template(cfg!(target_os = "macos"))
                 .tooltip("Nalomu Note")
                 .menu(&menu)
                 .on_menu_event(|app, event| match event.id.as_ref() {
